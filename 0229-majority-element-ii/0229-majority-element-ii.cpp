@@ -1,57 +1,49 @@
 class Solution {
 public:
     vector<int> majorityElement(vector<int>& nums) {
-        
-        // moore voting phase;
-        int candidate1=0;
-        int candidate2=0;
-        int count1=0;
-        int count2=0;
+        int x1=0,x2=0,c1=0,c2=0;
 
-        for(int x:nums){
-            
-             if(x==candidate1){ //matlab agar aary ma milo bhane
-                count1++;
-            }else if(x==candidate2){
-                count2++;
-            }else if(count1==0){
-                candidate1=x;
-                count1=1;
-            }else if(count2==0){
-                candidate2=x;
-                count2=1;
-            }
-            else{
-                count1--;
-                count2--;
-            }
+     for(int x:nums){
+        if(c1>0&&x==x1){
+            c1++;
+        }else if(c2>0&& x==x2){
+            c2++;
+        }else if(c1==0){
+            x1=x;
+            c1=1;
+        }else if( c2==0){
+            x2=x;
+            c2=1;
+        }else{
+            c1--;
+            c2--;
         }
+     }
+     c1=0,c2=0;
 
-        //veryphying phase
-
-        count1=0;
-        count2=0;
-
-        for(int x:nums){
-            if(x==candidate1){
-                count1++;
-            }
-            else if(x==candidate2){
-                count2++;
-            }
+     for( int i:nums){
+        if(x1==i){
+            c1++;
+        }else if( x2==i){
+            c2++;
         }
+     }
 
-        vector<int> ans;
+     vector<int> ans;
+     int n=nums.size();
 
-        if(count1>nums.size()/3){
-            ans.push_back(candidate1);
-        }
-         if(count2>nums.size()/3){
-            ans.push_back(candidate2);
-        }
+     if(c1>n/3){
+        ans.push_back(x1);
+     }
 
-        
-        return ans;
+     if(c2>n/3){
+        ans.push_back(x2);
+     }
+
+
+     return ans;
+     
+  
         
     }
 };
